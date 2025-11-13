@@ -1,0 +1,26 @@
+# Especifica la versión del formato de Docker Compose
+version: '3.8'
+
+# Define los servicios (contenedores) que vamos a ejecutar
+services:
+
+  # Nombramos nuestro servicio "nginx"
+  nginx:
+    # Le decimos que use la imagen oficial de Nginx (la última versión)
+    image: nginx:latest
+
+    # Le damos un nombre amigable al contenedor
+    container_name: mi_servidor_web
+
+    # Mapeamos los puertos: "Puerto_en_tu_maquina:Puerto_en_el_contenedor"
+    # Accederás a Nginx desde tu navegador en el puerto 8081
+    ports:
+      - "8081:80"
+
+    # Aquí está la magia: conectamos tu carpeta local con la del contenedor
+    volumes:
+      # Mapea tu carpeta local './src' (donde está tu index.html) ...
+      # ... al directorio '/usr/share/nginx/html' DENTRO del contenedor.
+      # Nginx sirve archivos desde esa carpeta por defecto.
+      # ':ro' significa 'read-only' (solo lectura), es una buena práctica.
+      - ./src:/usr/share/nginx/html:ro
